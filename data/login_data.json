@@ -1,0 +1,32 @@
+{
+  "validos": [
+    {"id": "standard_user", "username": "standard_user", "password": "secret_sauce"},
+    {"id": "problem_user", "username": "problem_user", "password": "secret_sauce"}
+  ],
+  "invalidos": [
+    {
+      "id": "usuario_inexistente",
+      "username": "usuario_falso",
+      "password": "clave_incorrecta",
+      "error_esperado": "Username and password do not match"
+    },
+    {
+      "id": "usuario_bloqueado",
+      "username": "locked_out_user",
+      "password": "secret_sauce",
+      "error_esperado": "this user has been locked out"
+    },
+    {
+      "id": "usuario_vacio",
+      "username": "",
+      "password": "secret_sauce",
+      "error_esperado": "Username is required"
+    },
+    {
+      "id": "password_vacio",
+      "username": "standard_user",
+      "password": "",
+      "error_esperado": "Password is required"
+    }
+  ]
+}
