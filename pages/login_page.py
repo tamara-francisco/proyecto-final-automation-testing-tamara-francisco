@@ -22,3 +22,6 @@ class LoginPage(BasePage):
 
     def get_error_message(self):
         return self.get_text(self.ERROR_MESSAGE)
+
+    def is_login_button_visible(self):
+        return self.find(self.LOGIN_BUTTON).is_displayed()
