@@ -1,11 +1,14 @@
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
+from pages.inventory_page import InventoryPage
+from pages.login_page import LoginPage
 
 from config import settings
 
 
 @pytest.fixture
+
 def driver():
     options = Options()
     options.add_argument("--window-size=1920,1080")
@@ -22,3 +25,9 @@ def driver():
     driver = webdriver.Chrome(options=options)
     yield driver
     driver.quit()
+
+@pytest.fixture
+def inventory_page(driver):
+       """Deja al usuario logueado y devuelve la página de inventario."""
+       LoginPage(driver).load().login(settings.STANDARD_USER, settings.PASSWORD)
+       return InventoryPage(driver)
