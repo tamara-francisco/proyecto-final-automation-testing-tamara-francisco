@@ -1,6 +1,10 @@
+import logging
+
 from selenium.webdriver.common.by import By
 
 from pages.base_page import BasePage
+
+logger = logging.getLogger(__name__)
 
 
 class LoginPage(BasePage):
@@ -16,8 +20,9 @@ class LoginPage(BasePage):
         return self
 
     def login(self, username, password):
+        logger.info("Iniciando sesión con el usuario '%s'", username)
         self.type_text(self.USERNAME_INPUT, username)
-        self.type_text(self.PASSWORD_INPUT, password)
+        self.type_text(self.PASSWORD_INPUT, password, sensitive=True)
         self.click(self.LOGIN_BUTTON)
 
     def get_error_message(self):

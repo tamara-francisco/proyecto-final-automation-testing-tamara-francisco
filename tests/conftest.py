@@ -1,4 +1,5 @@
 import base64
+import logging
 
 import pytest
 import pytest_html
@@ -10,9 +11,19 @@ from pages.inventory_page import InventoryPage
 from pages.login_page import LoginPage
 from utils.screenshot import save_screenshot
 
+logger = logging.getLogger(__name__)
+
 
 def pytest_html_report_title(report):
     report.title = "Reporte de pruebas automatizadas - SauceDemo"
+
+
+@pytest.fixture(autouse=True)
+def log_inicio_y_fin(request):
+    """Marca en el log dónde empieza y termina cada test."""
+    logger.info("========== INICIO: %s ==========", request.node.name)
+    yield
+    logger.info("========== FIN: %s ==========", request.node.name)
 
 
 @pytest.fixture
@@ -29,8 +40,10 @@ def driver():
     if settings.HEADLESS:
         options.add_argument("--headless=new")
 
+    logger.info("Iniciando Chrome (headless=%s)", settings.HEADLESS)
     driver = webdriver.Chrome(options=options)
     yield driver
+    logger.info("Cerrando el navegador")
     driver.quit()
 
 
@@ -51,6 +64,10 @@ def pytest_runtest_makereport(item, call):
         driver = item.funcargs.get("driver")
         if driver is not None:
             path = save_screenshot(driver, item.name)
+            logger.error(
+                "El test '%s' FALLÓ en la fase '%s'. Screenshot: %s",
+                item.name, report.when, path,
+            )
             encoded = base64.b64encode(path.read_bytes()).decode()
 
             extras = getattr(report, "extras", [])
