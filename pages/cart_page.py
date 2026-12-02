@@ -8,7 +8,7 @@ class CartPage(BasePage):
     CHECKOUT_BUTTON = (By.ID, "checkout")
 
     def get_item_names(self):
-        return [item.text for item in self.find_all(self.ITEM_NAMES)]
+        return self.get_texts(self.ITEM_NAMES)
 
     def go_to_checkout(self):
         self.click(self.CHECKOUT_BUTTON)

@@ -22,8 +22,8 @@ class InventoryPage(BasePage):
         self.click((By.ID, f"add-to-cart-{slug}"))
 
     def get_cart_count(self):
-        badges = self.driver.find_elements(*self.CART_BADGE)
-        return int(badges[0].text) if badges else 0
+        # El badge solo existe cuando hay productos: espera a que aparezca y lo lee
+        return int(self.get_text(self.CART_BADGE))
 
     def go_to_cart(self):
         self.click(self.CART_LINK)
@@ -32,7 +32,7 @@ class InventoryPage(BasePage):
         Select(self.find(self.SORT_DROPDOWN)).select_by_visible_text(option_text)
 
     def get_product_prices(self):
-        return [float(p.text.replace("$", "")) for p in self.find_all(self.PRODUCT_PRICES)]
+        return [float(price.replace("$", "")) for price in self.get_texts(self.PRODUCT_PRICES)]
 
     def logout(self):
         self.click(self.MENU_BUTTON)
