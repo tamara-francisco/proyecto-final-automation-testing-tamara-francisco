@@ -13,3 +13,7 @@ PASSWORD = "secret_sauce"
 BASE_DIR = Path(__file__).resolve().parent.parent
 REPORTS_DIR = BASE_DIR / "reports"
 SCREENSHOTS_DIR = REPORTS_DIR / "screenshots"
+
+# API pública para las pruebas de API
+API_BASE_URL = "https://jsonplaceholder.typicode.com"
+API_TIMEOUT = 10
