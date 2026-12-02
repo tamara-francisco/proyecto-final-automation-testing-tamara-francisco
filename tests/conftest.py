@@ -39,6 +39,8 @@ def driver():
     })
     if settings.HEADLESS:
         options.add_argument("--headless=new")
+        options.add_argument("--disable-gpu")
+        options.add_argument("--no-sandbox")
 
     logger.info("Iniciando Chrome (headless=%s)", settings.HEADLESS)
     driver = webdriver.Chrome(options=options)
